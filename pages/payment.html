@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/css/payment.css">
+    <link rel="icon" href="../assets/images/logos/mavro-logo.png" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Booking - Payment</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../assets/images/logos/mavro-logo.png" alt="Logo"> <!-- Placeholder for logo -->
+            <h2> SC Mavro Club </h2>
+            </div>
+        <div class="search-bar">
+            <input type="text" placeholder="search event & more...">
+        </div>
+        <nav>
+            <a href="../index.html">🏠 Home</a>
+            <a href="store.html"> Store</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fas fa-sun"></i>
+        </button>
+    </header>
+    <main>
+        <section class="event-details">
+            <img src="" alt="Event Image" id="eventImage" class="event-image">
+            <h1 id="eventName"></h1>
+            <div class="event-description">
+                <p id="eventDescription"></p>
+            </div>
+            <div class="event-info">
+                <p><strong>Date:</strong> <span id="eventDate"></span></p>
+                <p><strong>Location:</strong> <span id="eventLocation"></span></p>
+                <p><strong>Duration:</strong> <span id="eventDuration"></span></p>
+                <p><strong>Gates Open:</strong> <span id="eventGatesOpen"></span></p>
+                <p><strong>Price:</strong> <span id="eventPrice"></span></p>
+            </div>
+            <div class="ticket-info">
+                <p><span>No. of Tickets:</span> <span id="totalTickets">0</span></p>
+                <div class="ticket-status">
+                    <p><span style="color: green;">Available Tickets:</span> <span id="availableTickets">0</span></p>
+                    <p><span style="color: red;">Reserved Tickets:</span> <span id="reservedTickets">0</span></p>
+                </div>
+            </div>
+            <div class="category-selection">
+                <p>Event</p>
+                <select id="categorySelect" disabled>
+                    <!-- Populated by JavaScript -->
+                </select>
+                <div class="quantity">
+                    <label>Quantity</label>
+                    <select id="quantitySelect">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div class="price-breakdown" id="priceBreakdown">
+                    <p># <span id="categoryItem">1</span> <span id="selectedCategory"></span></p>
+                    <p>Price <span id="categoryPrice">0 EGP</span></p>
+                </div>
+                <div class="total">
+                    <p>Total <span id="totalPrice">0 EGP</span></p>
+                </div>
+            </div>
+        </section>
+        <section class="payment-section">
+            <h2>Payment</h2>
+            <div class="payment-options">
+                <label><input type="radio" name="paymentMethod" value="creditCard"> Visa</label>
+                <label><input type="radio" name="paymentMethod" value="fawry"> MasterCard</label>
+
+            </div>
+            <div class="payment-details">
+                <div class="form-group">
+                    <label for="card-name">Card Name:</label>
+                    <input type="text" id="card-name" placeholder="Card Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-number">Card Number:</label>
+                    <input type="text" id="card-number" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div class="form-group">
+                    <label for="expiry-date">Expiry Date:</label>
+                    <input type="month" id="expiry-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="cvv">CVV:</label>
+                    <input type="password" id="cvv" placeholder="123" required>
+                </div>
+                <label class="save-card-label"><input type="checkbox" id="saveCard"> Save my credit card</label>
+            </div>
+            <div class="promo-code">
+                <input type="text" id="promoCode" placeholder="Promo Code">
+                <button onclick="applyPromo()">Apply</button>
+            </div>
+            <div class="summary">
+                <p>Original Price <span id="summaryPrice">0 EGP</span></p>
+                <p>Discount (5% + Promo) <span id="discount">0 EGP</span></p>
+                <p>Total <span id="finalTotal">0 EGP</span></p>
+            </div>
+            <button class="confirm-btn" onclick="confirmPayment()">Confirm</button>
+        </section>
+    </main>
+   <footer>
+    <div class="footer-content">
+        <p>&copy; 2024 SC Mavro Club Management. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=61571309936419&mibextid=ZbWKwL" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.youtube.com/@Mavro_SC" target="_blank" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://www.instagram.com/mavro_sc/profilecard/?igsh=Zjg5c2drem9qMDNr" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://x.com/MAVRO_SC?t=XrOmddCRq6fqouYTIDoybA&s=08" target="_blank" aria-label="X">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://open.spotify.com/user/31fig4fkqwsxndrex7m56u7sw4ue?si=9-glNMBjQ5iPzpRRqUYX_Q" target="_blank" aria-label="Spotify">
+                <i class="fab fa-spotify"></i>
+            </a>
+            <a href="https://www.tiktok.com/@mavro_sc?_t=ZS-8sZAHXjtuCG&_r=1" target="_blank" aria-label="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://discord.gg/Sn7EQeE3" target="_blank" aria-label="Discord">
+                <i class="fab fa-discord"></i>
+            </a>
+        </div>
+    </div>
+</footer>
+    <script src="../assets/js/payment.js"></script>
+</body>
+</html>

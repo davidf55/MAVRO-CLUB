@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/css/view-event.css">
+    <title>Booking - Events</title>
+    <style>
+        .events-horizontal { padding: 2rem; }
+        .event-row { display: flex; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .event-card-horizontal {
+            display: flex; background: #fff; border-radius: 1rem; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: all 0.3s; flex: 1 1 45%; min-width: 320px;
+        }
+        .event-card-horizontal img { width: 220px; height: 100%; object-fit: cover; }
+        .event-info { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+        .event-info h3 { color: #1e3a8a; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 600; }
+        .event-desc { color: #6b7280; font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; flex: 1; }
+        .view-details, .buy-tickets {
+            padding: 0.6rem 1.2rem; border: none; border-radius: 0.6rem; cursor: pointer;
+            font-size: 1rem; font-weight: 500; margin-right: 0.5rem; margin-bottom: 0.5rem;
+        }
+        .view-details { background: #1e3a8a; color: #fff; }
+        .buy-tickets { background: #10b981; color: #fff; }
+        @media (max-width: 900px) {
+            .event-row { flex-direction: column; gap: 1rem; }
+            .event-card-horizontal { min-width: 0; }
+            .event-card-horizontal img { width: 100px; }
+        }
+        /* Admin Navbar Styles */
+        .navbar {
+            background-color: #1e3a8a;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .nav-item a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .nav-item a.active {
+            background: white;
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">EventPro</a>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="admin.html">Dashboard</a></li>
+                <li class="nav-item"><a href="add-event.html">Add Event</a></li>
+                <li class="nav-item"><a href="view-events.html" class="active">View Events</a></li>
+                <li class="nav-item"><a href="reports.html">Reports</a></li>
+                <li class="nav-item"><a href="software.html" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <section class="events events-horizontal" id="eventsSection">
+            <!-- Events will be rendered here by JS -->
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 SC Mavro Club Management. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/profile.php?id=61571309936419&mibextid=ZbWKwL" target="_blank" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.youtube.com/@Mavro_SC" target="_blank" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/mavro_sc/profilecard/?igsh=Zjg5c2drem9qMDNr" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://x.com/MAVRO_SC?t=XrOmddCRq6fqouYTIDoybA&s=08" target="_blank" aria-label="X">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://open.spotify.com/user/31fig4fkqwsxndrex7m56u7sw4ue?si=9-glNMBjQ5iPzpRRqUYX_Q" target="_blank" aria-label="Spotify">
+                    <i class="fab fa-spotify"></i>
+                </a>
+                <a href="https://www.tiktok.com/@mavro_sc?_t=ZS-8sZAHXjtuCG&_r=1" target="_blank" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://discord.gg/Sn7EQeE3" target="_blank" aria-label="Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script>
+    // بيانات كل الأحداث
+    const events = [
+        {id:1,name:"Project Meem: Marwan Pablo & Marwan Moussa",image:"WhatsApp Image 2025-05-18 at 07.24.18_640aeaf6.jpg",desc:"A historic night! Two rap legends, one explosive stage. Don't miss the energy of Pablo and Moussa together in an unforgettable show."},
+        {id:2,name:"Disney On Ice (Let's Celebrate)",image:"WhatsApp Image 2025-05-18 at 07.24.18_387ea5b6.jpg",desc:"Step into a magical world of Disney! Spectacular ice skating, dazzling lights, and your favorite characters await you."},
+        {id:3,name:"Travis Scott",image:"c8aef1ee1deb0403f30b32873428117f.jpg",desc:"Experience the wildest night in Cairo! Travis Scott brings his UTOPIA tour with insane visuals and non-stop hype."},
+        {id:4,name:"Justin Bieber",image:"190a60d1175a621df4b5dab8d1870db3.jpg",desc:"Pop sensation Justin Bieber live in Cairo! Sing along to global hits and enjoy a night of pure stardom."},
+        {id:5,name:"Mohamed Hamaki",image:"8aece73ebb3351635f4b57d55ba0c6d4.jpg",desc:"A night of romance and hits! Hamagy's voice and energy will make you dance and feel every beat."},
+        {id:6,name:"Tamer Hosny",image:"007f3ce5e34531ac1fe846a247945270.jpg",desc:"Superstar Tamer Hosny live! Feel the passion, the music, and the unforgettable moments all in one concert."},
+        {id:7,name:"Amr Diab",image:"2ff00f7ee03740e5ee07a80380d6d7eb.jpg",desc:"The legend returns! Amr Diab's summer concert is the hottest ticket in town. Dance to the biggest Arabic hits!"},
+        {id:8,name:"Tamer Ashour",image:"2ed1205fce091c30b47bc46b8c6eaf62.jpg",desc:"Let your heart melt with Tamer Ashour's emotional hits. A night of pure feeling and beautiful music awaits."},
+        {id:9,name:"Wegz",image:"15da3e386f272a3c6c0f84a0837ba857.jpg",desc:"The trap king of Egypt, Wegz, is here to set the stage on fire! Get ready for an explosive night of beats and vibes."},
+        {id:10,name:"Sherine",image:"22dce9c30ca41e6832e69b1144f1c63f.jpg",desc:"Feel the magic of Sherine's voice in a night full of emotions! Her timeless hits will touch your heart."},
+        {id:11,name:"Hussain Al Jassmi",image:"288b8fed5aecd97ab62545d606ab7629.jpg",desc:"Hussain Al Jassmi brings his soulful voice to Cairo! A night of love and celebration awaits you."},
+        {id:12,name:"Angham",image:"42580e36c49b656bf02887e9ae904316.jpg",desc:"Angham's enchanting voice will take you on an emotional journey! Don't miss this unforgettable concert."},
+        {id:13,name:"Assala",image:"d151638c3ffe466365ee0defe9caf0b5.jpg",desc:"Assala's powerful voice will leave you speechless! A night of passion and music you'll never forget."},
+        {id:14,name:"Ruby",image:"كل-ما-ترغب-في-معرفته-عن-روبي.jpg",desc:"Ruby brings her vibrant energy to the stage! Dance the night away with her catchy hits."},
+        {id:15,name:"Ahmed Saad",image:"866ee091b18e66708200b99588381874.jpg",desc:"Ahmed Saad is here to light up Cairo with his electrifying energy! Known for his massive hits like 'El Youm El Helw Dah,' 'Wasa Wasa,' and 'Mabrouk Alina,' Ahmed Saad blends pop, shaabi, and oriental vibes in a way that gets everyone on their feet. His dynamic stage presence and heartfelt lyrics will make this a night of pure celebration. Get ready to dance, sing, and feel the joy of music with one of Egypt's most beloved stars!"},
+        {id:16,name:"Kazem El Saher",image:"a0e0e6d5d5e733fc94a395da1ddc59d0.jpg",desc:"The Caesar of Arabic music, Kazem El Saher, returns to Cairo for a night of timeless romance! With a career spanning over three decades, Kazem has enchanted the world with classics like 'Ahebini,' 'Zidini Ishqan,' and 'Ana Wa Laila.' His poetic lyrics and soulful voice will transport you to a world of love and nostalgia. Join thousands of fans for an unforgettable evening of elegance, passion, and musical mastery under the stars!"}
+    ];
+    function renderEvents(eventsList) {
+        const section = document.getElementById('eventsSection');
+        section.innerHTML = '';
+        for (let i = 0; i < eventsList.length; i += 2) {
+            const row = document.createElement('div');
+            row.className = 'event-row';
+            row.appendChild(createEventCard(eventsList[i]));
+            if (eventsList[i + 1]) row.appendChild(createEventCard(eventsList[i + 1]));
+            section.appendChild(row);
+        }
+    }
+    function createEventCard(event) {
+        const card = document.createElement('div');
+        card.className = 'event-card event-card-horizontal';
+        card.setAttribute('data-event-id', event.id);
+        card.innerHTML = `
+            <img src="${event.image}" alt="${event.name}">
+            <div class="event-info">
+                <h3>${event.name}</h3>
+                <p class="event-desc">${event.desc}</p>
+                <button class="view-details" onclick="showEventDetails(${event.id})">View Details</button>
+                <button class="buy-tickets" onclick="buyTickets(${event.id})">Buy Tickets</button>
+            </div>
+        `;
+        return card;
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        renderEvents(events);
+        document.getElementById('searchBar').addEventListener('input', function(e) {
+            const val = e.target.value.toLowerCase();
+            const filtered = events.filter(ev =>
+                ev.name.toLowerCase().includes(val) ||
+                ev.desc.toLowerCase().includes(val)
+            );
+            renderEvents(filtered);
+        });
+    });
+    function showEventDetails(id) { alert('Show details for event #' + id); }
+    function buyTickets(id) { alert('Buy tickets for event #' + id); }
+    </script>
+</body>
+</html> 
